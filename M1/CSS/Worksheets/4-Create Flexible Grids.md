@@ -2,7 +2,7 @@
 
 ## Troubleshoot (If any concern exists)
 
-![Reset Current Task](./resetcurrenttask.png)
+![Reset Current Task](./resetcurrnttask.png)
 
 ## index.html
 
