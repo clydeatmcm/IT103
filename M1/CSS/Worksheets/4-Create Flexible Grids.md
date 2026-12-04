@@ -1,5 +1,9 @@
 # CSS Worksheet 4-Create Flexible Grids
 
+## Troubleshoot (If any concern exists)
+
+![Reset Current Task](./resetcurrenttask.png)
+
 ## index.html
 
 ```html
