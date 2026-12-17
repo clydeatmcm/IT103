@@ -1,0 +1,288 @@
+<!doctype html>
+<!-- TOPIC 3 FINAL SOLUTION: Worksheets 11-15. Task labels match the worksheet instructions. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Student portfolio</title>
+    <!-- W11-T3: Load Bootstrap styles and its menu code from the CDN. -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+      crossorigin="anonymous"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+      crossorigin="anonymous"
+    ></script>
+    <link rel="stylesheet" href="styles.css" />
+    <!-- W11-T6: Load our JavaScript after the page has been read. -->
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <!-- W11-T1: Link to Home, Projects, and Certifications on this page. -->
+    <!-- W12-T2: Use a menu button on small screens and show links on wider screens. -->
+    <nav class="navbar navbar-expand-md bg-white border-bottom" aria-label="Portfolio">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="#home">Alex / Portfolio</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#portfolio-menu"
+          aria-controls="portfolio-menu"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="portfolio-menu">
+          <div class="navbar-nav ms-auto">
+            <a class="nav-link" href="#home">Home</a>
+            <a class="nav-link" href="#projects">Projects</a>
+            <a class="nav-link" href="#certifications">Certifications</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <!-- W11-T2: Keep one useful navigation menu. Remove the empty duplicate. -->
+    <!-- One meaningful navigation is enough. -->
+    <!-- W12-T1: Center the page content and give it room at the top and bottom. -->
+    <main class="container py-4">
+      <!-- W11-T4: Introduce the student and explain what they build. -->
+      <section id="home" class="py-5">
+        <p class="text-primary fw-semibold">COMPUTER SCIENCE PORTFOLIO · SAMPLE</p>
+        <h1>Alex Rivera</h1>
+        <p>Computer science student building useful and accessible web applications.</p>
+      </section>
+      <section id="projects" class="py-4">
+        <h2>Projects</h2>
+        <div class="filter-toolbar mb-3">
+          <div>
+            <!-- W13-T1: Give the search box a label that is connected to it. -->
+            <label class="form-label" for="project-search">Search projects</label>
+            <input
+              class="form-control"
+              id="project-search"
+              type="search"
+              placeholder="Try Python or dashboard"
+            />
+          </div>
+          <div>
+            <!-- W14-T1: Let visitors choose a project category. -->
+            <label class="form-label" for="project-category">Project category</label>
+            <select class="form-select" id="project-category">
+              <option value="all">All categories</option>
+              <option>Web Applications</option>
+              <option>Mobile Applications</option>
+              <option>Data Projects</option>
+            </select>
+          </div>
+          <div class="form-check">
+            <!-- W14-T3: Let visitors ask for featured projects only. -->
+            <input class="form-check-input" id="featured-only" type="checkbox" />
+            <label class="form-check-label" for="featured-only">Featured projects only</label>
+          </div>
+          <!-- W15-T3: Clear the text, dropdown, and checkbox, then show all projects again. -->
+          <button id="clear-filters" class="btn btn-outline-primary" type="button">
+            Clear filters
+          </button>
+        </div>
+        <!-- W15-T1: Show how many cards are visible after filtering. -->
+        <!-- W15-T4: Let screen readers announce the count without moving keyboard focus. -->
+        <p id="project-count" role="status" aria-live="polite" aria-atomic="true">6 projects</p>
+        <!-- W15-T2: Show helpful text only when there are no matching cards. -->
+        <p id="project-empty" hidden>
+          No projects found. Try another search or clear your filters.
+        </p>
+        <!-- W12-T3: Show one, two, or three card columns as the screen gets wider. -->
+        <div id="project-grid" class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+          <!-- W11-T5: Store each project title, description, tools, category, and featured value. -->
+          <div
+            id="project-campus"
+            class="project-item col"
+            data-title="Campus Dashboard"
+            data-description="A timetable and room finder for students."
+            data-technologies="HTML CSS JavaScript"
+            data-category="Web Applications"
+            data-featured="true"
+          >
+            <!-- W12-T5: Keep cards the same height and push their action links to the bottom. -->
+            <article class="project-card card h-100">
+              <!-- W12-T4: Give each project an image with useful alternative text. -->
+              <img
+                class="card-img-top"
+                src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22360%22%20viewBox%3D%220%200%20640%20360%22%3E%3Crect%20width%3D%22640%22%20height%3D%22360%22%20fill%3D%22%23dbeafe%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%2256%22%20width%3D%22488%22%20height%3D%22248%22%20rx%3D%2216%22%20fill%3D%22white%22%2F%3E%3Crect%20x%3D%22100%22%20y%3D%2282%22%20width%3D%22200%22%20height%3D%2220%22%20rx%3D%228%22%20fill%3D%22%232563eb%22%2F%3E%3Crect%20x%3D%22100%22%20y%3D%22128%22%20width%3D%22440%22%20height%3D%2272%22%20rx%3D%228%22%20fill%3D%22%23dbeafe%22%2F%3E%3Ctext%20x%3D%22100%22%20y%3D%22252%22%20font-family%3D%22sans-serif%22%20font-size%3D%2225%22%20fill%3D%22%23183153%22%3ECampus%20Dashboard%3C%2Ftext%3E%3C%2Fsvg%3E"
+                alt="Illustration for Campus Dashboard"
+                width="640"
+                height="360"
+              />
+              <div class="card-body d-flex flex-column">
+                <h3 class="h5 card-title">Campus Dashboard</h3>
+                <p class="card-text">A timetable and room finder for students.</p>
+                <p>
+                  <span class="badge text-bg-light">Web Applications</span>
+                  <span class="badge text-bg-primary">Featured</span>
+                </p>
+                <p class="small text-secondary">HTML CSS JavaScript</p>
+                <a class="btn btn-outline-primary mt-auto" href="#project-note">About this demo</a>
+              </div>
+            </article>
+          </div>
+          <div
+            id="project-library"
+            class="project-item col"
+            data-title="Library Search"
+            data-description="Find books with an accessible catalog."
+            data-technologies="HTML Bootstrap JavaScript"
+            data-category="Web Applications"
+            data-featured="false"
+          >
+            <article class="project-card card h-100">
+              <img
+                class="card-img-top"
+                src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22360%22%20viewBox%3D%220%200%20640%20360%22%3E%3Crect%20width%3D%22640%22%20height%3D%22360%22%20fill%3D%22%23e0e7ff%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%2256%22%20width%3D%22488%22%20height%3D%22248%22%20rx%3D%2216%22%20fill%3D%22white%22%2F%3E%3Crect%20x%3D%22100%22%20y%3D%2282%22%20width%3D%22200%22%20height%3D%2220%22%20rx%3D%228%22%20fill%3D%22%232563eb%22%2F%3E%3Crect%20x%3D%22100%22%20y%3D%22128%22%20width%3D%22440%22%20height%3D%2272%22%20rx%3D%228%22%20fill%3D%22%23e0e7ff%22%2F%3E%3Ctext%20x%3D%22100%22%20y%3D%22252%22%20font-family%3D%22sans-serif%22%20font-size%3D%2225%22%20fill%3D%22%23183153%22%3ELibrary%20Search%3C%2Ftext%3E%3C%2Fsvg%3E"
+                alt="Illustration for Library Search"
+                width="640"
+                height="360"
+              />
+              <div class="card-body d-flex flex-column">
+                <h3 class="h5 card-title">Library Search</h3>
+                <p class="card-text">Find books with an accessible catalog.</p>
+                <p><span class="badge text-bg-light">Web Applications</span></p>
+                <p class="small text-secondary">HTML Bootstrap JavaScript</p>
+                <a class="btn btn-outline-primary mt-auto" href="#project-note">About this demo</a>
+              </div>
+            </article>
+          </div>
+          <div
+            id="project-budget"
+            class="project-item col"
+            data-title="Budget Buddy"
+            data-description="Track daily spending on your phone."
+            data-technologies="Kotlin Android"
+            data-category="Mobile Applications"
+            data-featured="true"
+          >
+            <article class="project-card card h-100">
+              <img
+                class="card-img-top"
+                src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22360%22%20viewBox%3D%220%200%20640%20360%22%3E%3Crect%20width%3D%22640%22%20height%3D%22360%22%20fill%3D%22%23dbeafe%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%2256%22%20width%3D%22488%22%20height%3D%22248%22%20rx%3D%2216%22%20fill%3D%22white%22%2F%3E%3Crect%20x%3D%22100%22%20y%3D%2282%22%20width%3D%22200%22%20height%3D%2220%22%20rx%3D%228%22%20fill%3D%22%232563eb%22%2F%3E%3Crect%20x%3D%22100%22%20y%3D%22128%22%20width%3D%22440%22%20height%3D%2272%22%20rx%3D%228%22%20fill%3D%22%23dbeafe%22%2F%3E%3Ctext%20x%3D%22100%22%20y%3D%22252%22%20font-family%3D%22sans-serif%22%20font-size%3D%2225%22%20fill%3D%22%23183153%22%3EBudget%20Buddy%3C%2Ftext%3E%3C%2Fsvg%3E"
+                alt="Illustration for Budget Buddy"
+                width="640"
+                height="360"
+              />
+              <div class="card-body d-flex flex-column">
+                <h3 class="h5 card-title">Budget Buddy</h3>
+                <p class="card-text">Track daily spending on your phone.</p>
+                <p>
+                  <span class="badge text-bg-light">Mobile Applications</span>
+                  <span class="badge text-bg-primary">Featured</span>
+                </p>
+                <p class="small text-secondary">Kotlin Android</p>
+                <a class="btn btn-outline-primary mt-auto" href="#project-note">About this demo</a>
+              </div>
+            </article>
+          </div>
+          <div
+            id="project-habits"
+            class="project-item col"
+            data-title="Study Habits"
+            data-description="Set reminders for study sessions."
+            data-technologies="Flutter Dart"
+            data-category="Mobile Applications"
+            data-featured="false"
+          >
+            <article class="project-card card h-100">
+              <img
+                class="card-img-top"
+                src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22360%22%20viewBox%3D%220%200%20640%20360%22%3E%3Crect%20width%3D%22640%22%20height%3D%22360%22%20fill%3D%22%23e0e7ff%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%2256%22%20width%3D%22488%22%20height%3D%22248%22%20rx%3D%2216%22%20fill%3D%22white%22%2F%3E%3Crect%20x%3D%22100%22%20y%3D%2282%22%20width%3D%22200%22%20height%3D%2220%22%20rx%3D%228%22%20fill%3D%22%232563eb%22%2F%3E%3Crect%20x%3D%22100%22%20y%3D%22128%22%20width%3D%22440%22%20height%3D%2272%22%20rx%3D%228%22%20fill%3D%22%23e0e7ff%22%2F%3E%3Ctext%20x%3D%22100%22%20y%3D%22252%22%20font-family%3D%22sans-serif%22%20font-size%3D%2225%22%20fill%3D%22%23183153%22%3EStudy%20Habits%3C%2Ftext%3E%3C%2Fsvg%3E"
+                alt="Illustration for Study Habits"
+                width="640"
+                height="360"
+              />
+              <div class="card-body d-flex flex-column">
+                <h3 class="h5 card-title">Study Habits</h3>
+                <p class="card-text">Set reminders for study sessions.</p>
+                <p><span class="badge text-bg-light">Mobile Applications</span></p>
+                <p class="small text-secondary">Flutter Dart</p>
+                <a class="btn btn-outline-primary mt-auto" href="#project-note">About this demo</a>
+              </div>
+            </article>
+          </div>
+          <div
+            id="project-weather"
+            class="project-item col"
+            data-title="Weather Report"
+            data-description="Explore rainfall records with charts."
+            data-technologies="Python Pandas"
+            data-category="Data Projects"
+            data-featured="true"
+          >
+            <article class="project-card card h-100">
+              <img
+                class="card-img-top"
+                src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22360%22%20viewBox%3D%220%200%20640%20360%22%3E%3Crect%20width%3D%22640%22%20height%3D%22360%22%20fill%3D%22%23dbeafe%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%2256%22%20width%3D%22488%22%20height%3D%22248%22%20rx%3D%2216%22%20fill%3D%22white%22%2F%3E%3Crect%20x%3D%22100%22%20y%3D%2282%22%20width%3D%22200%22%20height%3D%2220%22%20rx%3D%228%22%20fill%3D%22%232563eb%22%2F%3E%3Crect%20x%3D%22100%22%20y%3D%22128%22%20width%3D%22440%22%20height%3D%2272%22%20rx%3D%228%22%20fill%3D%22%23dbeafe%22%2F%3E%3Ctext%20x%3D%22100%22%20y%3D%22252%22%20font-family%3D%22sans-serif%22%20font-size%3D%2225%22%20fill%3D%22%23183153%22%3EWeather%20Report%3C%2Ftext%3E%3C%2Fsvg%3E"
+                alt="Illustration for Weather Report"
+                width="640"
+                height="360"
+              />
+              <div class="card-body d-flex flex-column">
+                <h3 class="h5 card-title">Weather Report</h3>
+                <p class="card-text">Explore rainfall records with charts.</p>
+                <p>
+                  <span class="badge text-bg-light">Data Projects</span>
+                  <span class="badge text-bg-primary">Featured</span>
+                </p>
+                <p class="small text-secondary">Python Pandas</p>
+                <a class="btn btn-outline-primary mt-auto" href="#project-note">About this demo</a>
+              </div>
+            </article>
+          </div>
+          <div
+            id="project-grades"
+            class="project-item col"
+            data-title="Grade Insights"
+            data-description="Compare course results with a dashboard."
+            data-technologies="Python SQL"
+            data-category="Data Projects"
+            data-featured="false"
+          >
+            <article class="project-card card h-100">
+              <img
+                class="card-img-top"
+                src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22360%22%20viewBox%3D%220%200%20640%20360%22%3E%3Crect%20width%3D%22640%22%20height%3D%22360%22%20fill%3D%22%23e0e7ff%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%2256%22%20width%3D%22488%22%20height%3D%22248%22%20rx%3D%2216%22%20fill%3D%22white%22%2F%3E%3Crect%20x%3D%22100%22%20y%3D%2282%22%20width%3D%22200%22%20height%3D%2220%22%20rx%3D%228%22%20fill%3D%22%232563eb%22%2F%3E%3Crect%20x%3D%22100%22%20y%3D%22128%22%20width%3D%22440%22%20height%3D%2272%22%20rx%3D%228%22%20fill%3D%22%23e0e7ff%22%2F%3E%3Ctext%20x%3D%22100%22%20y%3D%22252%22%20font-family%3D%22sans-serif%22%20font-size%3D%2225%22%20fill%3D%22%23183153%22%3EGrade%20Insights%3C%2Ftext%3E%3C%2Fsvg%3E"
+                alt="Illustration for Grade Insights"
+                width="640"
+                height="360"
+              />
+              <div class="card-body d-flex flex-column">
+                <h3 class="h5 card-title">Grade Insights</h3>
+                <p class="card-text">Compare course results with a dashboard.</p>
+                <p><span class="badge text-bg-light">Data Projects</span></p>
+                <p class="small text-secondary">Python SQL</p>
+                <a class="btn btn-outline-primary mt-auto" href="#project-note">About this demo</a>
+              </div>
+            </article>
+          </div>
+        </div>
+        <p id="project-note" class="small mt-3">
+          Sample student projects for practice. Demo and repository URLs are not supplied.
+        </p>
+      </section>
+      <!-- W12-T6: Show the sample certification in a matching card. -->
+      <section id="certifications" class="py-4">
+        <h2>Certifications</h2>
+        <article class="card">
+          <div class="card-body">
+            <h3 class="h5">Web Accessibility Workshop</h3>
+            <p>Sample issuer · Practice record, not a real credential</p>
+          </div>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
