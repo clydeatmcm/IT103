@@ -1,0 +1,599 @@
+<!doctype html>
+<!-- W16-T2: This is a separate Tailwind solution. Bootstrap is not loaded. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- W16-T3: Keep the viewport tag and load the official Tailwind v4 Play CDN. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alex Rivera | Tailwind portfolio</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <!-- W16-T4 / W16-T5: Use slate text, a light surface, and a small indigo accent. -->
+  <body class="bg-slate-50 font-sans text-slate-900 antialiased">
+    <!-- W17-T6 / W23-T4: A keyboard shortcut link lets visitors skip the menu. -->
+    <a
+      href="#main-content"
+      class="sr-only z-50 rounded-lg bg-indigo-700 p-4 text-white focus:not-sr-only focus:absolute focus:left-4 focus:top-4"
+      >Skip to content</a
+    >
+    <!-- W17-T1 / W17-T2: Keep the three section links in a named, responsive navigation. -->
+    <header class="border-b border-slate-200 bg-white">
+      <nav
+        aria-label="Portfolio"
+        class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-5 sm:px-8"
+      >
+        <a href="#home" class="flex items-center gap-3 font-semibold tracking-tight"
+          ><span
+            aria-hidden="true"
+            class="grid size-10 place-items-center rounded-xl bg-indigo-700 text-sm text-white"
+            >AR</span
+          >Alex Rivera</a
+        >
+        <button
+          hidden
+          id="menu-toggle"
+          type="button"
+          aria-controls="portfolio-menu"
+          aria-expanded="false"
+          class="min-h-11 rounded-xl border border-slate-300 px-4 py-2 text-sm font-medium md:hidden"
+        >
+          Menu
+        </button>
+        <div
+          id="portfolio-menu"
+          class="flex w-full flex-col gap-1 text-sm font-medium text-slate-600 md:w-auto md:flex-row md:gap-6"
+        >
+          <a class="rounded-lg px-2 py-3 hover:bg-slate-50 hover:text-indigo-700" href="#home"
+            >Home</a
+          ><a class="rounded-lg px-2 py-3 hover:bg-slate-50 hover:text-indigo-700" href="#projects"
+            >Projects</a
+          ><a
+            class="rounded-lg px-2 py-3 hover:bg-slate-50 hover:text-indigo-700"
+            href="#certifications"
+            >Certifications</a
+          >
+        </div>
+      </nav>
+    </header>
+    <!-- W18-T1: Reuse one readable content width and phone-friendly side padding. -->
+    <main id="main-content" tabindex="-1" class="mx-auto max-w-6xl px-5 sm:px-8">
+      <!-- W17-T3 / W17-T5 / W18-T4 / W18-T5: Keep text first. A two-column hero appears only when there is room. -->
+      <section
+        id="home"
+        tabindex="-1"
+        class="grid gap-10 py-16 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] md:items-center md:py-24"
+      >
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-indigo-700">
+            Computer science / Student portfolio
+          </p>
+          <h1 class="mt-5 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
+            Useful ideas.<br />Thoughtful interfaces.
+          </h1>
+          <p class="mt-6 max-w-xl text-lg leading-8 text-slate-600">
+            I'm Alex Rivera, a sample computer science student exploring accessible web
+            applications, mobile tools, and data projects.
+          </p>
+          <!-- W17-T4: Both actions go to real sections on this page. -->
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a
+              href="#projects"
+              class="inline-flex min-h-11 items-center justify-center rounded-xl bg-indigo-700 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-indigo-800 motion-reduce:transition-none"
+              >View projects <span aria-hidden="true" class="ml-3">&rarr;</span></a
+            ><a
+              href="#contact"
+              class="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold hover:border-indigo-300 hover:text-indigo-700"
+              >Contact</a
+            >
+          </div>
+          <p class="mt-6 text-xs leading-5 text-slate-500">
+            Fictional identity and project studies for classroom practice.
+          </p>
+        </div>
+        <!-- W17-T5: A supplied local illustration supports the introduction without pretending to be a real portrait. -->
+        <aside class="min-w-0 rounded-2xl border border-slate-200 bg-white p-6">
+          <img
+            src="assets/campus.svg"
+            width="640"
+            height="360"
+            alt="Illustrated student dashboard with a timetable and content panels"
+            class="aspect-video w-full rounded-xl object-cover"
+          />
+          <p class="mt-5 text-xs font-semibold uppercase tracking-widest text-indigo-700">
+            The approach
+          </p>
+          <p class="mt-2 text-lg font-medium">Clear content. Simple interactions.</p>
+          <p class="mt-2 text-sm leading-6 text-slate-600">
+            A responsive interface with plain JavaScript under the hood.
+          </p>
+        </aside>
+      </section>
+      <!-- W18-T2 / W19-T1: Use one main heading, section headings, and a named project collection. -->
+      <section
+        id="projects"
+        tabindex="-1"
+        aria-labelledby="projects-heading"
+        class="border-t border-slate-200 py-16"
+      >
+        <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-indigo-700">
+              Selected studies
+            </p>
+            <h2 id="projects-heading" class="mt-3 text-3xl font-semibold tracking-tight">
+              Projects
+            </h2>
+          </div>
+          <p class="max-w-sm text-sm leading-6 text-slate-600">
+            Explore six ideas. Find a project by its name, tools, or category.
+          </p>
+        </div>
+        <!-- W21-T4 / W21-T5: Controls stack on phones and share a row when there is enough space. -->
+        <div
+          class="mb-6 grid gap-5 rounded-2xl border border-slate-200 bg-white p-5 sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_minmax(0,1.4fr)_auto_auto] lg:items-end"
+        >
+          <!-- W21-T1: Connect a visible label to the native search box. -->
+          <div class="min-w-0">
+            <label for="project-search" class="mb-2 block text-sm font-medium"
+              >Search projects</label
+            ><input
+              id="project-search"
+              type="search"
+              placeholder="Try Python or dashboard"
+              class="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-900 shadow-xs focus:border-indigo-600"
+            />
+          </div>
+          <!-- W21-T2: The value all means no category restriction. -->
+          <div class="min-w-0">
+            <label for="project-category" class="mb-2 block text-sm font-medium">Category</label
+            ><select
+              id="project-category"
+              class="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-900 shadow-xs focus:border-indigo-600"
+            >
+              <option value="all">All categories</option>
+              <option>Web Applications</option>
+              <option>Mobile Applications</option>
+              <option>Data Projects</option>
+            </select>
+          </div>
+          <!-- W21-T3: Clicking the text also changes the checkbox. -->
+          <label
+            for="featured-only"
+            class="flex min-h-11 cursor-pointer items-center gap-3 text-sm font-medium"
+            ><input
+              id="featured-only"
+              type="checkbox"
+              class="size-5 shrink-0 accent-indigo-700"
+            />Featured only</label
+          >
+          <button
+            id="clear-filters"
+            type="button"
+            class="min-h-11 rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold hover:border-indigo-400 hover:text-indigo-700"
+          >
+            Clear filters
+          </button>
+        </div>
+        <!-- W22-T5 / W22-T6: Announce result changes politely without moving focus. -->
+        <p
+          id="project-count"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          class="mb-5 text-sm text-slate-600"
+        >
+          6 projects
+        </p>
+        <p
+          id="project-empty"
+          hidden
+          class="rounded-2xl border border-indigo-200 bg-indigo-50 p-8 text-center text-indigo-900"
+        >
+          No projects found. Try another search or clear your filters.
+        </p>
+        <!-- W19-T2 / W19-T3 / W19-T4: Start with one column, then two at 768px and three at 1280px. Use equal gaps. -->
+        <div
+          id="project-grid"
+          class="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 xl:grid-cols-3"
+        >
+          <!-- W19-T4 / W22-T1: The outside item holds searchable data and leaves no empty grid slot when hidden. -->
+          <div
+            id="project-campus"
+            class="project-item min-w-0"
+            data-title="Campus Dashboard"
+            data-description="A timetable and room finder for students."
+            data-technologies="HTML CSS JavaScript"
+            data-category="Web Applications"
+            data-featured="true"
+          >
+            <!-- W20-T1 / W20-T4 / W20-T6: Use a quiet surface, full height, and a small shadow change without moving the card. -->
+            <article
+              class="project-card flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition-shadow duration-200 hover:shadow-md motion-reduce:transition-none"
+            >
+              <!-- W19-T5: The supplied SVG has a fixed shape and useful alt text. -->
+              <img
+                src="assets/campus.svg"
+                alt="Illustrated interface study for Campus Dashboard"
+                width="640"
+                height="360"
+                class="aspect-video w-full border-b border-slate-100 object-cover"
+                loading="lazy"
+              />
+              <div class="flex flex-1 flex-col p-6">
+                <!-- W20-T3: Show the category and featured status as text, not color alone. -->
+                <div class="mb-4 flex flex-wrap gap-2 text-xs font-medium">
+                  <span class="rounded-md bg-slate-100 px-2 py-1 text-slate-700"
+                    >Web Applications</span
+                  ><span class="rounded-md bg-indigo-50 px-2 py-1 text-indigo-800">Featured</span>
+                </div>
+                <!-- W20-T2: Keep the heading clear and give the description a readable line height. -->
+                <h3 class="text-xl font-semibold tracking-tight">Campus Dashboard</h3>
+                <p class="mt-2 text-sm leading-6 text-slate-600">
+                  A timetable and room finder for students.
+                </p>
+                <p class="mt-4 text-xs font-medium leading-6 text-slate-600">HTML CSS JavaScript</p>
+                <!-- W20-T4 / W20-T5: Push real local links to the bottom. These are project briefs, not invented live applications or repositories. -->
+                <div class="mt-auto flex flex-wrap items-center gap-4 pt-6 text-sm font-semibold">
+                  <a
+                    class="min-h-11 content-center text-indigo-700 underline-offset-4 hover:underline"
+                    href="projects/campus.html"
+                    >Project brief <span aria-hidden="true">&rarr;</span
+                    ><span class="sr-only">: Campus Dashboard</span></a
+                  ><a
+                    class="min-h-11 content-center text-slate-600 underline-offset-4 hover:text-indigo-700 hover:underline"
+                    href="projects/campus.html"
+                    download="campus-brief.html"
+                    >Download source<span class="sr-only"> for Campus Dashboard brief</span></a
+                  >
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- W19-T4 / W22-T1: The outside item holds searchable data and leaves no empty grid slot when hidden. -->
+          <div
+            id="project-library"
+            class="project-item min-w-0"
+            data-title="Library Search"
+            data-description="Find books with an accessible catalog."
+            data-technologies="HTML Bootstrap JavaScript"
+            data-category="Web Applications"
+            data-featured="false"
+          >
+            <!-- W20-T1 / W20-T4 / W20-T6: Use a quiet surface, full height, and a small shadow change without moving the card. -->
+            <article
+              class="project-card flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition-shadow duration-200 hover:shadow-md motion-reduce:transition-none"
+            >
+              <!-- W19-T5: The supplied SVG has a fixed shape and useful alt text. -->
+              <img
+                src="assets/library.svg"
+                alt="Illustrated interface study for Library Search"
+                width="640"
+                height="360"
+                class="aspect-video w-full border-b border-slate-100 object-cover"
+                loading="lazy"
+              />
+              <div class="flex flex-1 flex-col p-6">
+                <!-- W20-T3: Show the category and featured status as text, not color alone. -->
+                <div class="mb-4 flex flex-wrap gap-2 text-xs font-medium">
+                  <span class="rounded-md bg-slate-100 px-2 py-1 text-slate-700"
+                    >Web Applications</span
+                  >
+                </div>
+                <!-- W20-T2: Keep the heading clear and give the description a readable line height. -->
+                <h3 class="text-xl font-semibold tracking-tight">Library Search</h3>
+                <p class="mt-2 text-sm leading-6 text-slate-600">
+                  Find books with an accessible catalog.
+                </p>
+                <p class="mt-4 text-xs font-medium leading-6 text-slate-600">
+                  HTML Bootstrap JavaScript
+                </p>
+                <!-- W20-T4 / W20-T5: Push real local links to the bottom. These are project briefs, not invented live applications or repositories. -->
+                <div class="mt-auto flex flex-wrap items-center gap-4 pt-6 text-sm font-semibold">
+                  <a
+                    class="min-h-11 content-center text-indigo-700 underline-offset-4 hover:underline"
+                    href="projects/library.html"
+                    >Project brief <span aria-hidden="true">&rarr;</span
+                    ><span class="sr-only">: Library Search</span></a
+                  ><a
+                    class="min-h-11 content-center text-slate-600 underline-offset-4 hover:text-indigo-700 hover:underline"
+                    href="projects/library.html"
+                    download="library-brief.html"
+                    >Download source<span class="sr-only"> for Library Search brief</span></a
+                  >
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- W19-T4 / W22-T1: The outside item holds searchable data and leaves no empty grid slot when hidden. -->
+          <div
+            id="project-budget"
+            class="project-item min-w-0"
+            data-title="Budget Buddy"
+            data-description="Track daily spending on your phone."
+            data-technologies="Kotlin Android"
+            data-category="Mobile Applications"
+            data-featured="true"
+          >
+            <!-- W20-T1 / W20-T4 / W20-T6: Use a quiet surface, full height, and a small shadow change without moving the card. -->
+            <article
+              class="project-card flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition-shadow duration-200 hover:shadow-md motion-reduce:transition-none"
+            >
+              <!-- W19-T5: The supplied SVG has a fixed shape and useful alt text. -->
+              <img
+                src="assets/budget.svg"
+                alt="Illustrated interface study for Budget Buddy"
+                width="640"
+                height="360"
+                class="aspect-video w-full border-b border-slate-100 object-cover"
+                loading="lazy"
+              />
+              <div class="flex flex-1 flex-col p-6">
+                <!-- W20-T3: Show the category and featured status as text, not color alone. -->
+                <div class="mb-4 flex flex-wrap gap-2 text-xs font-medium">
+                  <span class="rounded-md bg-slate-100 px-2 py-1 text-slate-700"
+                    >Mobile Applications</span
+                  ><span class="rounded-md bg-indigo-50 px-2 py-1 text-indigo-800">Featured</span>
+                </div>
+                <!-- W20-T2: Keep the heading clear and give the description a readable line height. -->
+                <h3 class="text-xl font-semibold tracking-tight">Budget Buddy</h3>
+                <p class="mt-2 text-sm leading-6 text-slate-600">
+                  Track daily spending on your phone.
+                </p>
+                <p class="mt-4 text-xs font-medium leading-6 text-slate-600">Kotlin Android</p>
+                <!-- W20-T4 / W20-T5: Push real local links to the bottom. These are project briefs, not invented live applications or repositories. -->
+                <div class="mt-auto flex flex-wrap items-center gap-4 pt-6 text-sm font-semibold">
+                  <a
+                    class="min-h-11 content-center text-indigo-700 underline-offset-4 hover:underline"
+                    href="projects/budget.html"
+                    >Project brief <span aria-hidden="true">&rarr;</span
+                    ><span class="sr-only">: Budget Buddy</span></a
+                  ><a
+                    class="min-h-11 content-center text-slate-600 underline-offset-4 hover:text-indigo-700 hover:underline"
+                    href="projects/budget.html"
+                    download="budget-brief.html"
+                    >Download source<span class="sr-only"> for Budget Buddy brief</span></a
+                  >
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- W19-T4 / W22-T1: The outside item holds searchable data and leaves no empty grid slot when hidden. -->
+          <div
+            id="project-habits"
+            class="project-item min-w-0"
+            data-title="Study Habits"
+            data-description="Set reminders for study sessions."
+            data-technologies="Flutter Dart"
+            data-category="Mobile Applications"
+            data-featured="false"
+          >
+            <!-- W20-T1 / W20-T4 / W20-T6: Use a quiet surface, full height, and a small shadow change without moving the card. -->
+            <article
+              class="project-card flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition-shadow duration-200 hover:shadow-md motion-reduce:transition-none"
+            >
+              <!-- W19-T5: The supplied SVG has a fixed shape and useful alt text. -->
+              <img
+                src="assets/habits.svg"
+                alt="Illustrated interface study for Study Habits"
+                width="640"
+                height="360"
+                class="aspect-video w-full border-b border-slate-100 object-cover"
+                loading="lazy"
+              />
+              <div class="flex flex-1 flex-col p-6">
+                <!-- W20-T3: Show the category and featured status as text, not color alone. -->
+                <div class="mb-4 flex flex-wrap gap-2 text-xs font-medium">
+                  <span class="rounded-md bg-slate-100 px-2 py-1 text-slate-700"
+                    >Mobile Applications</span
+                  >
+                </div>
+                <!-- W20-T2: Keep the heading clear and give the description a readable line height. -->
+                <h3 class="text-xl font-semibold tracking-tight">Study Habits</h3>
+                <p class="mt-2 text-sm leading-6 text-slate-600">
+                  Set reminders for study sessions.
+                </p>
+                <p class="mt-4 text-xs font-medium leading-6 text-slate-600">Flutter Dart</p>
+                <!-- W20-T4 / W20-T5: Push real local links to the bottom. These are project briefs, not invented live applications or repositories. -->
+                <div class="mt-auto flex flex-wrap items-center gap-4 pt-6 text-sm font-semibold">
+                  <a
+                    class="min-h-11 content-center text-indigo-700 underline-offset-4 hover:underline"
+                    href="projects/habits.html"
+                    >Project brief <span aria-hidden="true">&rarr;</span
+                    ><span class="sr-only">: Study Habits</span></a
+                  ><a
+                    class="min-h-11 content-center text-slate-600 underline-offset-4 hover:text-indigo-700 hover:underline"
+                    href="projects/habits.html"
+                    download="habits-brief.html"
+                    >Download source<span class="sr-only"> for Study Habits brief</span></a
+                  >
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- W19-T4 / W22-T1: The outside item holds searchable data and leaves no empty grid slot when hidden. -->
+          <div
+            id="project-weather"
+            class="project-item min-w-0"
+            data-title="Weather Report"
+            data-description="Explore rainfall records with charts."
+            data-technologies="Python Pandas"
+            data-category="Data Projects"
+            data-featured="true"
+          >
+            <!-- W20-T1 / W20-T4 / W20-T6: Use a quiet surface, full height, and a small shadow change without moving the card. -->
+            <article
+              class="project-card flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition-shadow duration-200 hover:shadow-md motion-reduce:transition-none"
+            >
+              <!-- W19-T5: The supplied SVG has a fixed shape and useful alt text. -->
+              <img
+                src="assets/weather.svg"
+                alt="Illustrated interface study for Weather Report"
+                width="640"
+                height="360"
+                class="aspect-video w-full border-b border-slate-100 object-cover"
+                loading="lazy"
+              />
+              <div class="flex flex-1 flex-col p-6">
+                <!-- W20-T3: Show the category and featured status as text, not color alone. -->
+                <div class="mb-4 flex flex-wrap gap-2 text-xs font-medium">
+                  <span class="rounded-md bg-slate-100 px-2 py-1 text-slate-700">Data Projects</span
+                  ><span class="rounded-md bg-indigo-50 px-2 py-1 text-indigo-800">Featured</span>
+                </div>
+                <!-- W20-T2: Keep the heading clear and give the description a readable line height. -->
+                <h3 class="text-xl font-semibold tracking-tight">Weather Report</h3>
+                <p class="mt-2 text-sm leading-6 text-slate-600">
+                  Explore rainfall records with charts.
+                </p>
+                <p class="mt-4 text-xs font-medium leading-6 text-slate-600">Python Pandas</p>
+                <!-- W20-T4 / W20-T5: Push real local links to the bottom. These are project briefs, not invented live applications or repositories. -->
+                <div class="mt-auto flex flex-wrap items-center gap-4 pt-6 text-sm font-semibold">
+                  <a
+                    class="min-h-11 content-center text-indigo-700 underline-offset-4 hover:underline"
+                    href="projects/weather.html"
+                    >Project brief <span aria-hidden="true">&rarr;</span
+                    ><span class="sr-only">: Weather Report</span></a
+                  ><a
+                    class="min-h-11 content-center text-slate-600 underline-offset-4 hover:text-indigo-700 hover:underline"
+                    href="projects/weather.html"
+                    download="weather-brief.html"
+                    >Download source<span class="sr-only"> for Weather Report brief</span></a
+                  >
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- W19-T4 / W22-T1: The outside item holds searchable data and leaves no empty grid slot when hidden. -->
+          <div
+            id="project-grades"
+            class="project-item min-w-0"
+            data-title="Grade Insights"
+            data-description="Compare course results with a dashboard."
+            data-technologies="Python SQL"
+            data-category="Data Projects"
+            data-featured="false"
+          >
+            <!-- W20-T1 / W20-T4 / W20-T6: Use a quiet surface, full height, and a small shadow change without moving the card. -->
+            <article
+              class="project-card flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition-shadow duration-200 hover:shadow-md motion-reduce:transition-none"
+            >
+              <!-- W19-T5: The supplied SVG has a fixed shape and useful alt text. -->
+              <img
+                src="assets/grades.svg"
+                alt="Illustrated interface study for Grade Insights"
+                width="640"
+                height="360"
+                class="aspect-video w-full border-b border-slate-100 object-cover"
+                loading="lazy"
+              />
+              <div class="flex flex-1 flex-col p-6">
+                <!-- W20-T3: Show the category and featured status as text, not color alone. -->
+                <div class="mb-4 flex flex-wrap gap-2 text-xs font-medium">
+                  <span class="rounded-md bg-slate-100 px-2 py-1 text-slate-700"
+                    >Data Projects</span
+                  >
+                </div>
+                <!-- W20-T2: Keep the heading clear and give the description a readable line height. -->
+                <h3 class="text-xl font-semibold tracking-tight">Grade Insights</h3>
+                <p class="mt-2 text-sm leading-6 text-slate-600">
+                  Compare course results with a dashboard.
+                </p>
+                <p class="mt-4 text-xs font-medium leading-6 text-slate-600">Python SQL</p>
+                <!-- W20-T4 / W20-T5: Push real local links to the bottom. These are project briefs, not invented live applications or repositories. -->
+                <div class="mt-auto flex flex-wrap items-center gap-4 pt-6 text-sm font-semibold">
+                  <a
+                    class="min-h-11 content-center text-indigo-700 underline-offset-4 hover:underline"
+                    href="projects/grades.html"
+                    >Project brief <span aria-hidden="true">&rarr;</span
+                    ><span class="sr-only">: Grade Insights</span></a
+                  ><a
+                    class="min-h-11 content-center text-slate-600 underline-offset-4 hover:text-indigo-700 hover:underline"
+                    href="projects/grades.html"
+                    download="grades-brief.html"
+                    >Download source<span class="sr-only"> for Grade Insights brief</span></a
+                  >
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <!-- W18-T2 / W18-T3 / W18-T4 / W18-T5: Keep the same section rhythm and put related metadata together. -->
+      <section
+        id="certifications"
+        tabindex="-1"
+        aria-labelledby="certifications-heading"
+        class="border-t border-slate-200 py-16"
+      >
+        <div class="grid gap-8 md:grid-cols-2">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-indigo-700">
+              Learning record
+            </p>
+            <h2 id="certifications-heading" class="mt-3 text-3xl font-semibold tracking-tight">
+              Certifications
+            </h2>
+            <p class="mt-4 max-w-md text-sm leading-6 text-slate-600">
+              Make learning records easy to read. Include the issuer and clearly describe what the
+              record means.
+            </p>
+          </div>
+          <article class="rounded-2xl border border-slate-200 bg-white p-6">
+            <span
+              class="inline-block rounded-md bg-slate-100 px-2 py-1 text-xs font-medium text-slate-600"
+              >Classroom sample</span
+            >
+            <h3 class="mt-4 text-lg font-semibold">Web Accessibility Workshop</h3>
+            <dl class="mt-4 space-y-3 text-sm">
+              <div class="flex flex-wrap justify-between gap-2">
+                <dt class="text-slate-500">Issuer</dt>
+                <dd>Sample learning group</dd>
+              </div>
+              <div class="flex flex-wrap justify-between gap-2">
+                <dt class="text-slate-500">Record type</dt>
+                <dd>Fictional practice record</dd>
+              </div>
+            </dl>
+            <p class="mt-5 border-t border-slate-100 pt-4 text-xs leading-5 text-slate-500">
+              This is a layout example, not an earned credential.
+            </p>
+          </article>
+        </div>
+      </section>
+      <!-- W23-T1: Use honest local destinations. No invented email, demo, or repository URLs. -->
+      <section id="contact" tabindex="-1" class="border-t border-slate-200 py-16">
+        <h2 class="text-3xl font-semibold tracking-tight">Let's talk about the work.</h2>
+        <p class="mt-4 max-w-xl text-sm leading-6 text-slate-600">
+          For this classroom example, share your feedback through the course workspace. The identity
+          and project briefs are fictional learning content.
+        </p>
+        <a
+          href="#projects"
+          class="mt-6 inline-flex min-h-11 items-center font-semibold text-indigo-700 underline-offset-4 hover:underline"
+          >Back to projects <span aria-hidden="true" class="ml-2">&uarr;</span></a
+        >
+      </section>
+    </main>
+    <!-- W23-T2 / W23-T3: Reuse the same width and spacing in the footer. -->
+    <footer class="border-t border-slate-200 bg-white">
+      <div
+        class="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 px-5 py-6 text-xs leading-5 text-slate-500 sm:px-8"
+      >
+        <p>Alex Rivera / Sample student portfolio</p>
+        <p>Tailwind CSS + Vanilla JavaScript</p>
+      </div>
+    </footer>
+    <noscript
+      ><p class="mx-auto max-w-6xl p-5">
+        JavaScript is off. All projects and navigation links remain available, but filtering needs
+        JavaScript.
+      </p></noscript
+    >
+    <script defer src="script.js"></script>
+  </body>
+</html>
